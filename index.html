@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOMESTIC SYSTEM - Luxury Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Fondo de estrellas -->
+    <div class="stars-container">
+        <div class="stars" id="stars"></div>
+        <div class="twinkling"></div>
+    </div>
+
+    <!-- Pantalla de inicio -->
+    <div id="start-screen" class="overlay">
+        <div class="intro-card">
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                <h1>DOMESTIC SYSTEM</h1>
+                <span class="subtitle">LUXURY EDITION</span>
+            </div>
+            <div class="divider"></div>
+            <p class="description">Gestión Elite de Labores del Hogar</p>
+            
+            <div class="menu-options">
+                <div class="difficulty-selector">
+                    <label class="selector-label">NIVEL DE DIFICULTAD</label>
+                    <div class="difficulty-buttons">
+                        <button class="diff-btn active" data-diff="easy">
+                            <span class="diff-icon">●</span>
+                            <span class="diff-name">PRINCIPIANTE</span>
+                            <span class="diff-desc">Tiempo +40s</span>
+                        </button>
+                        <button class="diff-btn" data-diff="normal">
+                            <span class="diff-icon">◆</span>
+                            <span class="diff-name">PROFESIONAL</span>
+                            <span class="diff-desc">Tiempo normal</span>
+                        </button>
+                        <button class="diff-btn" data-diff="hard">
+                            <span class="diff-icon">✦</span>
+                            <span class="diff-name">EXPERTO</span>
+                            <span class="diff-desc">Tiempo -15s</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="game-mode-selector">
+                    <label class="selector-label">MODO DE JUEGO</label>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="classic">
+                            <span class="mode-icon">🎯</span>
+                            <span>CLÁSICO</span>
+                        </button>
+                        <button class="mode-btn" data-mode="timeattack">
+                            <span class="mode-icon">⚡</span>
+                            <span>CONTRA EL TIEMPO</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-button" class="action-button">
+                <span class="btn-text">INICIAR TURNO</span>
+                <span class="btn-shine"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla de selección de área -->
+    <div id="area-screen" class="overlay hidden">
+        <div class="area-card">
+            <h2 class="area-title">SELECCIONAR ÁREA</h2>
+            <div class="divider"></div>
+            <div class="areas-grid" id="areas-grid">
+                <!-- Generado por JS -->
+            </div>
+            <button class="back-button" onclick="showStartScreen()">← VOLVER</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de juego -->
+    <div id="game-screen" class="game-container hidden">
+        <div class="game-header">
+            <div class="header-left">
+                <div class="brand">
+                    <span class="brand-icon">✦</span>
+                    <span class="brand-text">DOMESTIC</span>
+                </div>
+                <div class="current-area" id="current-area-badge">
+                    <span class="area-dot"></span>
+                    <span id="current-area-name">LIMPIEZA</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="level-progress"></div>
+                </div>
+                <span class="progress-text" id="progress-text">ÁREA 1 DE 4</span>
+            </div>
+
+            <div class="header-right">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">EFICIENCIA</span>
+                        <span class="stat-value" id="score-display">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">RACHA</span>
+                        <span class="stat-value" id="streak-display">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-game-area">
+            <div class="game-panel">
+                <div class="panel-header">
+                    <span class="task-label">TAREA ACTUAL</span>
+                    <div class="lives-container" id="lives-container">
+                        <span class="life">♥</span>
+                        <span class="life">♥</span>
+                        <span class="life">♥</span>
+                    </div>
+                </div>
+
+                <div class="hangman-section">
+                    <div class="hangman-frame">
+                        <svg width="220" height="260" viewBox="0 0 220 260">
+                            <!-- Base decorativa -->
+                            <rect x="30" y="240" width="160" height="4" fill="#d4af37" opacity="0.3"/>
+                            <!-- Estructura -->
+                            <line x1="50" y1="240" x2="50" y2="40" stroke="#d4af37" stroke-width="3" class="structure"/>
+                            <line x1="50" y1="40" x2="160" y2="40" stroke="#d4af37" stroke-width="3" class="structure"/>
+                            <line x1="160" y1="40" x2="160" y2="70" stroke="#d4af37" stroke-width="2" class="structure"/>
+                            
+                            <!-- Cuerpo (partes que aparecen con errores) -->
+                            <circle cx="160" cy="90" r="20" stroke="#1a1a1a" stroke-width="3" fill="none" class="hangman-part" data-part="0"/>
+                            <line x1="160" y1="110" x2="160" y2="170" stroke="#1a1a1a" stroke-width="3" class="hangman-part" data-part="1"/>
+                            <line x1="160" y1="125" x2="130" y2="145" stroke="#1a1a1a" stroke-width="2" class="hangman-part" data-part="2"/>
+                            <line x1="160" y1="125" x2="190" y2="145" stroke="#1a1a1a" stroke-width="2" class="hangman-part" data-part="3"/>
+                            <line x1="160" y1="170" x2="135" y2="210" stroke="#1a1a1a" stroke-width="2" class="hangman-part" data-part="4"/>
+                            <line x1="160" y1="170" x2="185" y2="210" stroke="#1a1a1a" stroke-width="2" class="hangman-part" data-part="5"/>
+                            
+                            <!-- Detalles cara -->
+                            <circle cx="154" cy="85" r="2" fill="#1a1a1a" class="hangman-part face" data-part="0"/>
+                            <circle cx="166" cy="85" r="2" fill="#1a1a1a" class="hangman-part face" data-part="0"/>
+                            <path d="M 152 98 Q 160 105 168 98" stroke="#1a1a1a" stroke-width="2" fill="none" class="hangman-part face" data-part="0"/>
+                        </svg>
+                        <div class="shadow"></div>
+                    </div>
+                </div>
+
+                <div class="word-container">
+                    <div id="word-display" class="word-display"></div>
+                    <div class="word-category" id="word-hint">Selecciona letras para completar la tarea</div>
+                </div>
+
+                <div class="timer-container">
+                    <div class="timer-track">
+                        <div class="timer-fill" id="timer-fill"></div>
+                        <div class="timer-glow"></div>
+                    </div>
+                    <div class="timer-info">
+                        <span class="timer-label">TIEMPO RESTANTE</span>
+                        <span class="timer-value" id="timer-text">45s</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <div id="message" class="message"></div>
+                
+                <div class="keyboard-container">
+                    <div class="keyboard-section">
+                        <div class="section-label">TECLADO</div>
+                        <div id="keyboard" class="keyboard"></div>
+                    </div>
+                    
+                    <div class="power-ups">
+                        <div class="section-label">AYUDAS</div>
+                        <button class="power-up" id="hint-btn" onclick="useHint()" title="Revelar una letra">
+                            <span class="pu-icon">💡</span>
+                            <span class="pu-count" id="hints-count">3</span>
+                        </button>
+                        <button class="power-up" id="time-btn" onclick="addTime()" title="+15 segundos">
+                            <span class="pu-icon">⏱️</span>
+                            <span class="pu-count" id="time-boosts">2</span>
+                        </button>
+                        <button class="power-up" id="skip-btn" onclick="skipWord()" title="Saltar palabra">
+                            <span class="pu-icon">⏭️</span>
+                            <span class="pu-count" id="skips-count">1</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <button id="reset-button" class="action-button hidden">
+                        <span class="btn-text">SIGUIENTE TAREA</span>
+                    </button>
+                    <button id="menu-button" class="secondary-button" onclick="returnToMenu()">
+                        <span class="btn-text">MENÚ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de victoria/derrota -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-icon" id="result-icon">🏆</div>
+            <h2 id="result-title">¡EXCELENTE!</h2>
+            <div class="result-stats" id="result-stats"></div>
+            <div class="modal-buttons">
+                <button class="action-button" onclick="nextLevel()">
+                    <span class="btn-text">CONTINUAR</span>
+                </button>
+                <button class="secondary-button" onclick="returnToMenu()">
+                    <span class="btn-text">MENÚ PRINCIPAL</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
